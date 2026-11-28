@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Mom 🌷</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6ee;--bg2:#ffe3e8;--card:#ffffff;--ink:#5a2a3a;--soft:#8a5a68;--rose:#e58ea0;--sage:#8fb08e;--gold:#c99a5b;--shadow:#e58ea033;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1820;--bg2:#3a2029;--card:#43262f;--ink:#ffe9ee;--soft:#e9c4cd;--shadow:#0006;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1820;--bg2:#3a2029;--card:#43262f;--ink:#ffe9ee;--soft:#e9c4cd;--shadow:#0006;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font-family:'Playfair Display',Georgia,serif;text-align:center;min-height:100vh}
+section{max-width:520px;margin:auto;padding:38px 20px}
+h2{font-family:Caveat,'Comic Sans MS',cursive;font-size:40px;margin:0 0 6px;color:var(--rose)}
+small{color:var(--soft);display:block;margin-bottom:16px}
+.hide{display:none!important}
+#intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;cursor:pointer}
+#intro h1{font-family:Caveat,cursive;font-size:54px;margin:0;line-height:1.1;color:var(--rose)}
+.bouquet{font-size:96px;animation:sway 3s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(6deg) scale(1.05)}}
+.btn{background:var(--rose);color:#fff;border:0;border-radius:30px;padding:13px 30px;font:700 18px 'Playfair Display',Georgia,serif;cursor:pointer;box-shadow:0 6px 16px var(--shadow)}
+.btn:active{transform:scale(.96)}
+.letter{background:var(--card);border-radius:20px;padding:26px 22px;line-height:2;font-size:17px;box-shadow:0 10px 30px var(--shadow);border-top:6px solid var(--rose)}
+.letter h3{font-family:Caveat,cursive;font-size:34px;margin:0 0 6px;color:var(--rose)}
+.flowers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fl{background:var(--card);border-radius:18px;font-size:50px;padding:14px 0;cursor:pointer;box-shadow:0 6px 16px var(--shadow);transition:.3s}
+.fl.on{transform:scale(1.12) rotate(-4deg)}
+#bloom{background:var(--card);border-radius:16px;padding:18px;margin-top:16px;min-height:72px;line-height:1.8;display:flex;align-items:center;justify-content:center}
+.grid{display:grid;gap:12px}
+.tap{background:var(--card);border:2px dashed var(--rose);border-radius:18px;padding:18px;cursor:pointer;line-height:1.7;min-height:68px;display:flex;align-items:center;justify-content:center;font-size:17px;transition:.25s}
+.tap.on{border-style:solid;background:var(--bg2);font-weight:600}
+.award b{display:block;font-family:Caveat,cursive;font-size:28px;color:var(--gold)}
+.petal{position:fixed;top:-40px;font-size:24px;animation:fall 5s linear forwards;pointer-events:none;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(300deg);opacity:.2}}
+.fade{animation:f 1s both}
+@keyframes f{from{opacity:0;transform:translateY(20px)}}
+#msg{font-size:22px;line-height:2;margin-top:18px}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <h1>For the best mom in the world</h1>
+  <div class="bouquet">💐</div>
+  <button class="btn">Tap to open 🌷</button>
+</div>
+
+<main id="main" class="hide">
+
+<section class="fade">
+  <div class="letter">
+    <h3>Dear Mom,</h3>
+    I made this little page just to make you smile.<br>
+    I see how hard you work and how tired you get, and I want you to know how proud I am of you. You carry so much, and you still find time to love us with everything you have.<br>
+    Thank you for every meal, every prayer, every worry, and every hug. You are my safe place and my biggest cheerleader. You deserve rest, softness, and all the flowers in the world.<br>
+    <b>I love you more than words can say. 🤍</b>
+  </div>
+</section>
+
+<section id="final" style="min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center">
+  <h2>Flowers for you 🌷</h2>
+  <button class="btn" id="last">Tap for your flowers</button>
+  <div id="msg"></div>
+</section>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function petals(n){const p=['🌸','🌷','💗','🌼','🤍'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='petal';d.textContent=p[i%5];d.style.left=Math.random()*95+'vw';d.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}}
+$('intro').onclick=()=>{$('intro').classList.add('hide');$('main').classList.remove('hide');petals(24);window.scrollTo(0,0)};
+
+
+function cards(id,items,cls){items.forEach(([a,b])=>{const d=document.createElement('div');d.className='tap '+(cls||'');
+ d.innerHTML=a;d.onclick=()=>{const on=d.classList.toggle('on');d.innerHTML=on?b:a;if(on)petals(5)};$('' + id).appendChild(d)})}
+$('last').onclick=()=>{petals(50);$('msg').innerHTML='<div style="font-size:60px;line-height:1.3">💐🌷🌹<br>🌸🌻🌼</div>These flowers are from me to you, because you deserve them every single day.<br>Thank you for everything, Mom. I love you. 🤍';$('last').classList.add('hide')};
+</script>
+</body>
+</html>
